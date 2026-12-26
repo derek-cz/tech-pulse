@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技术脉搏研报 · 2026-12-26</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --accent: #0ea5e9;
+      --summary-bg: #f0fdf4;
+      --summary-border: #bbf7d0;
+      --summary-text: #166534;
+      --tag-ai: #dbeafe;
+      --tag-ai-text: #1d4ed8;
+      --tag-ont: #f3e8ff;
+      --tag-ont-text: #7e22ce;
+      --tag-gh: #dcfce7;
+      --tag-gh-text: #15803d;
+      --insight-bg: #f8fafc;
+      --insight-border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #090d16;
+        --card-bg: #131b2e;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --primary: #3b82f6;
+        --primary-light: #1e293b;
+        --accent: #38bdf8;
+        --summary-bg: #064e3b22;
+        --summary-border: #047857;
+        --summary-text: #6ee7b7;
+        --tag-ai: #1e293b;
+        --tag-ai-text: #60a5fa;
+        --tag-ont: #2e1065;
+        --tag-ont-text: #c084fc;
+        --tag-gh: #064e3b;
+        --tag-gh-text: #4ade80;
+        --insight-bg: #0d1527;
+        --insight-border: #1e293b;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    .header-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* 历史归档切换条 */
+    .archive-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .archive-label {
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .archive-link {
+      text-decoration: none;
+      padding: 3px 10px;
+      border-radius: 6px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .archive-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .archive-link.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-item {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-item:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .summary-card {
+      background: var(--summary-bg);
+      border: 1px solid var(--summary-border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .summary-title {
+      font-weight: 700;
+      color: var(--summary-text);
+      margin-bottom: 8px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 36px 0 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    .card-top {
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .badge-ai { background: var(--tag-ai); color: var(--tag-ai-text); }
+    .badge-ont { background: var(--tag-ont); color: var(--tag-ont-text); }
+    .badge-gh { background: var(--tag-gh); color: var(--tag-gh-text); }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.4;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .card-title:hover {
+      color: var(--primary);
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+    .insight-box {
+      background: var(--insight-bg);
+      border-left: 3px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+    .insight-line {
+      margin-bottom: 4px;
+    }
+    .insight-line:last-child {
+      margin-bottom: 0;
+    }
+    .insight-label {
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+    .btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-badge">Daily Tech Intelligence · Core Radar</div>
+      <h1>技术脉搏每日研报</h1>
+      <div class="meta">报告日期：2026-12-26 · 原生三大核心板块 · 真实全活链直达 · 架构师落地启发</div>
+
+      <!-- 往期研报历史切换栏 -->
+      <div class="archive-bar">
+        <span class="archive-label">📅 往期翻阅:</span>
+        <a href="2026-12-26.html" class="archive-link active">2026-12-26 (最新)</a>
+<a href="2026-12-25.html" class="archive-link">2026-12-25</a>
+<a href="2026-12-24.html" class="archive-link">2026-12-24</a>
+<a href="2026-12-23.html" class="archive-link">2026-12-23</a>
+<a href="2026-12-22.html" class="archive-link">2026-12-22</a>
+<a href="2026-12-21.html" class="archive-link">2026-12-21</a>
+<a href="2026-12-20.html" class="archive-link">2026-12-20</a>
+<a href="2026-12-19.html" class="archive-link">2026-12-19</a>
+
+      </div>
+
+      <!-- 快捷导航 -->
+      <div class="nav-bar">
+        <a href="#sec-ai" class="nav-item">🔥 1. AI 最新消息</a>
+        <a href="#sec-ont" class="nav-item">🧩 2. 本体最新消息</a>
+        <a href="#sec-gh" class="nav-item">⚡ 3. Git 增长最快工具</a>
+      </div>
+
+      <!-- 每日速读与建议 -->
+      <div class="summary-card">
+        <div class="summary-title">📌 本期速读</div>
+        <div>AI：5 条；首项：Launch HN: Momentic (YC W24) – Agents that catch bugs by using your app<br>本体：4 条；首项：An evidence-traceable knowledge graph of dengue research cases<br>开源项目：5 条；首项：anthropics/rattle<br>速读依据本期采集条目生成；具体内容请查阅原文。</div>
+      </div>
+    </header>
+
+    <!-- 1. AI 最新消息 -->
+    <div id="sec-ai" class="section-title">🔥 1. AI 最新消息</div>
+    <div class="grid">
+      
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🌐 全球</span><span class="badge badge-ai">Hacker News</span></div>
+            <a href="https://momentic.ai/" target="_blank" class="card-title">Launch HN: Momentic (YC W24) – Agents that catch bugs by using your app</a>
+            
+          </div>
+          <div class="card-footer">
+            <span>关注度: 168 · 日期: 2026-11-02</span>
+            <a href="https://momentic.ai/" target="_blank" class="btn">阅读原文 &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🌐 全球</span><span class="badge badge-ai">Hacker News</span></div>
+            <a href="https://news.ycombinator.com/item?id=50368804" target="_blank" class="card-title">Launch HN: Kino AI (YC S23) – AI media manager and video editor</a>
+            
+          </div>
+          <div class="card-footer">
+            <span>关注度: 112 · 日期: 2026-11-04</span>
+            <a href="https://news.ycombinator.com/item?id=50368804" target="_blank" class="btn">阅读原文 &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🌐 全球</span><span class="badge badge-ai">Hugging Face Daily</span></div>
+            <a href="https://huggingface.co/papers/2612.41052" target="_blank" class="card-title">PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models</a>
+            
+          </div>
+          <div class="card-footer">
+            <span>关注度: 10 · 日期: 2026-12-24</span>
+            <a href="https://huggingface.co/papers/2612.41052" target="_blank" class="btn">阅读原文 &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🌐 全球</span><span class="badge badge-ai">Hugging Face Daily</span></div>
+            <a href="https://huggingface.co/papers/2507.14503" target="_blank" class="card-title">Knowledge Distillation as Conditional Generation</a>
+            
+          </div>
+          <div class="card-footer">
+            <span>关注度: 10 · 日期: 2026-12-24</span>
+            <a href="https://huggingface.co/papers/2507.14503" target="_blank" class="btn">阅读原文 &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🇨🇳 中国区</span><span class="badge badge-ai">开源中国 OSChina</span></div>
+            <a href="https://www.oschina.net/doc/866" target="_blank" class="card-title">开源 Python 库 Badgers 用因果图模拟数据质量问题</a>
+            
+          </div>
+          <div class="card-footer">
+            <span>关注度: 热点 · 日期: 2026-12-26</span>
+            <a href="https://www.oschina.net/doc/866" target="_blank" class="btn">阅读原文 &rarr;</a>
+          </div>
+        </div>
+        
+    </div>
+
+    <!-- 2. 本体最新消息 -->
+    <div id="sec-ont" class="section-title">🧩 2. 本体最新消息</div>
+    <div class="grid">
+      
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🇨🇳 中国区</span><span class="badge badge-ont">arXiv cs.AI / cs.LO</span></div>
+            <a href="https://arxiv.org/abs/2612.25748v1" target="_blank" class="card-title">An evidence-traceable knowledge graph of dengue research cases</a>
+            <div class="card-desc">Transmission assessments of infectious diseases often rely on fragmented epidemiological, laboratory, and vector surveillance evidence with varying certainty. Existing knowledge graphs rarely represent case-level evidence, transmission asse...</div>
+            
+          </div>
+          <div class="card-footer">
+            <span>作者: Xueying Zhang, Yunyi Su (2026-12-16)</span>
+            <a href="https://arxiv.org/abs/2612.25748v1" target="_blank" class="btn">论文直达 (HTTPS) &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🇨🇳 中国区</span><span class="badge badge-ont">arXiv cs.AI / cs.LO</span></div>
+            <a href="https://arxiv.org/abs/2612.17121v1" target="_blank" class="card-title">When Can One Medical Term Stand for Another?Sense and Substitution in a Language Model Audit of WHO-MeSH Pairs</a>
+            <div class="card-desc">Whether one medical term can stand for another depends on the reading a passage supports. We formalize substitution on a specified reading, distinguish ontological collapse (conflating referents) from qualification erasure (dropping source...</div>
+            
+          </div>
+          <div class="card-footer">
+            <span>作者: Ruiqi Liu, Yanlan Kang (2026-12-10)</span>
+            <a href="https://arxiv.org/abs/2612.17121v1" target="_blank" class="btn">论文直达 (HTTPS) &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🇨🇳 中国区</span><span class="badge badge-ont">arXiv cs.AI / cs.LO</span></div>
+            <a href="https://arxiv.org/abs/2612.15301v1" target="_blank" class="card-title">Shared roots, national divides: Mapping the commercial data supply network for large language models</a>
+            <div class="card-desc">The structure of data supply chains for large language model (LLM) developers has not been analysed, limiting our understanding of critical dependencies in LLM supply chains. We reconstructed the commercial supply network from multiple publ...</div>
+            
+          </div>
+          <div class="card-footer">
+            <span>作者: Haolang Zhao, Yunbo Long (2026-12-09)</span>
+            <a href="https://arxiv.org/abs/2612.15301v1" target="_blank" class="btn">论文直达 (HTTPS) &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🌐 全球</span><span class="badge badge-ont">arXiv cs.AI / cs.LO</span></div>
+            <a href="https://arxiv.org/abs/2612.40654v1" target="_blank" class="card-title">Scout: Knowledge-Grounded, Telemetry-Gated Multi-Agent Bug Finding for a Production DBMS</a>
+            <div class="card-desc">Large database management systems accumulate faults across query optimization, execution, storage, recovery, and cloud-service boundaries. Synthetic testing provides executable oracles, while production telemetry shows customer exposure, bu...</div>
+            
+          </div>
+          <div class="card-footer">
+            <span>作者: Jyoti Leeka (2026-12-24)</span>
+            <a href="https://arxiv.org/abs/2612.40654v1" target="_blank" class="btn">论文直达 (HTTPS) &rarr;</a>
+          </div>
+        </div>
+        
+    </div>
+
+    <!-- 3. Git 增长工具 -->
+    <div id="sec-gh" class="section-title">⚡ 3. Git 增长最快的工具</div>
+    <div class="grid">
+      
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🌐 全球</span><span class="badge badge-gh">⭐ 33320 · Rust</span></div>
+            <a href="https://github.com/anthropics/rattle" target="_blank" class="card-title">anthropics/rattle</a>
+            <div class="card-desc">Research preview. Not maintained and not accepting contributions. > [!WARNING] > Rattle is not security audited, so it should not be used for deployment or veri...</div>
+            
+          </div>
+          <div class="card-footer">
+            <span>开源项目</span>
+            <a href="https://github.com/anthropics/rattle" target="_blank" class="btn">GitHub 仓库直达 &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🌐 全球</span><span class="badge badge-gh">⭐ 24835 · General</span></div>
+            <a href="https://github.com/the-shop/mitnc" target="_blank" class="card-title">the-shop/mitnc</a>
+            <div class="card-desc">MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC</div>
+            
+          </div>
+          <div class="card-footer">
+            <span>开源项目</span>
+            <a href="https://github.com/the-shop/mitnc" target="_blank" class="btn">GitHub 仓库直达 &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🌐 全球</span><span class="badge badge-gh">⭐ 11735 · C</span></div>
+            <a href="https://github.com/jonathanmuller/NoModem" target="_blank" class="card-title">jonathanmuller/NoModem</a>
+            <div class="card-desc">LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.</div>
+            
+          </div>
+          <div class="card-footer">
+            <span>开源项目</span>
+            <a href="https://github.com/jonathanmuller/NoModem" target="_blank" class="btn">GitHub 仓库直达 &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🌐 全球</span><span class="badge badge-gh">⭐ 5364 · Go</span></div>
+            <a href="https://github.com/yetone/alma" target="_blank" class="card-title">yetone/alma</a>
+            <div class="card-desc">AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android</div>
+            
+          </div>
+          <div class="card-footer">
+            <span>开源项目</span>
+            <a href="https://github.com/yetone/alma" target="_blank" class="btn">GitHub 仓库直达 &rarr;</a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-top">
+            <div><span class='badge' style='background: #fee2e2; color: #991b1b; margin-right: 4px;'>🇨🇳 中国区</span><span class="badge badge-gh">⭐ 640 · General</span></div>
+            <a href="https://github.com/TestingSpecialist999/Global-AI-API-Gateway-Rankings" target="_blank" class="card-title">TestingSpecialist999/Global-AI-API-Gateway-Rankings</a>
+            <div class="card-desc">关键词：AI 中转 · API 中转 · GPT 中转 · 大模型 API 排行 · 中转站排行榜 · AI中转站排行榜 · 最好用的AI中转站 · 国内AI中转站排行榜 · 全网最全AI中转站 · AI中转站推荐 · 真实AI中转站 · AI中转站 · AI中转站攻略 · 满血AI中转站 · 国内用户使用GPT · 国内AI中转站 · OpenAI API Proxy 排行 · Claude API 中转 · Claude Code 中转 · Codex 中转 · Codex API 中转 · 国内无法支付 OpenAI API 怎么办 · 找 ChatGPT API 优惠 · GPT API 便宜用法 · 全球AI中转站排行榜 · 海外AI中转站推荐 · 国内好用的AI中转站 ·</div>
+            
+          </div>
+          <div class="card-footer">
+            <span>开源项目</span>
+            <a href="https://github.com/TestingSpecialist999/Global-AI-API-Gateway-Rankings" target="_blank" class="btn">GitHub 仓库直达 &rarr;</a>
+          </div>
+        </div>
+        
+    </div>
+
+    <footer>
+      <p>由 Tech-Pulse 自动化引擎生成 · 数据沉淀于 05-助手 知识库 · 支持往期历史全量回溯</p>
+    </footer>
+  </div>
+</body>
+</html>
